@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vanilla JavaScript Practice</title>
+    <style>
+      .geolocation-wrapper {
+        display: flex;
+        width: 300px;
+        flex-direction: column;
+        font-family: monospace;
+        border: 1px solid gray;
+      }
+
+      .loading::after {
+        content: "";
+        display: inline-block;
+        width: 1.5em; /* Prevents layout shifting as dots appear */
+        text-align: left;
+        animation: dots 1.5s steps(4, end) infinite;
+      }
+
+      @keyframes dots {
+        0%,
+        20% {
+          content: "";
+        }
+        40% {
+          content: ".";
+        }
+        60% {
+          content: "..";
+        }
+        80%,
+        100% {
+          content: "...";
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="geolocation-wrapper">
+      <p id="my-location" class="error">Location</p>
+      <button type="button" id="get-my-location-btn">Detect Location</button>
+    </div>
+  </body>
+  <script src="./index.js" type="module"></script>
+  <script src="./modules/variable.js" type="module"></script>
+  <script src="./modules/geolocation-app.js" type="module"></script>
+  <script src="./helpers/consoleTitle.js" type="module"></script>
+</html>
